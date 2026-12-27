@@ -137,7 +137,7 @@ Worked on the Terraform configuration for the AWS infrastructure required to sup
 - Kubernetes subnet tags for load balancer discovery.
 
 **EKS**
-- Two on-demand m7.large worker nodes (2 vCPUs and  2GiB RAM each).
+- Two on-demand m7.large worker nodes (2 vCPUs and  4GiB RAM each).
 - Minimum, desired and maximum node sizes of 2/2/3.
 - EKS cluster access entries.
 - IAM roles and permissions.
