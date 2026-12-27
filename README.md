@@ -46,7 +46,6 @@ This project demonstrates end-to-end cloud-native delivery for a Retail Store ap
                                External Access
 ```
 
-*Architecture represents the intended infrastructure and application traffic flow. The actual deployed state and controller reconciliation should be verified against the project evidence.*
 
 ## Technology Stack
 
@@ -325,7 +324,7 @@ Canary deployment provides a way to introduce application changes gradually whil
 
 ![alt text](./screenshot/grafana%20dashboard%20with%20panel.PNG)
  
- **Coomand used for monitoring and virtualization setup**
+ **Coomand used for monitoring and visualization setup**
  
  kubectl create namespace monitoring -o yaml | kubectl apply -f -
 kubectl -n monitoring create secret generic grafana-admin-credentials \
