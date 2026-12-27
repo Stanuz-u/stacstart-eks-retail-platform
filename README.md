@@ -377,7 +377,8 @@ kubectl port-forward -n monitoring svc/obs-kube-prometheus-stack-prometheus 9090
 
 - **PrometheusRule & Alertmanager Setup:** Created the `RetailTargetDown` alert rule (`retail-alert.yaml`) with the matching `release: obs` label selector so Prometheus loaded it and delivered alerts to Alertmanager.
 
-### 08 Troubleshooting and Technical Problem Solving
+
+# Troubleshooting and Technical Problem Solving
 - **UI Pod Stuck in `Pending`:** Insufficient worker node capacity kept the `ui` pod from scheduling. Diagnosed via `kubectl describe pod` and fixed by scaling up the EKS managed node group EC2 instance type.
 
 - **Canary `ui-v2` Returning `503`:** A mismatched Service selector left `endpoints/ui-v2` as `<none>`. Fixed by updating the selector to match the pod labels (`app.kubernetes.io/name: ui-v2`, `version: canary`) and re-applying.
