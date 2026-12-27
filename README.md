@@ -1,7 +1,4 @@
-# Cloud-Native Retail Store Infrastructure on AWS EKS
-
-### Infrastructure as Code • Kubernetes Orchestration • Gateway API • Progressive Delivery
-
+# Pending, error 503, and RetailTargetDown: Debugging a Retail Store on EKS
 
 ## Overview
 This project demonstrates end-to-end cloud-native delivery for a Retail Store application on AWS EKS. It covers provisioning infrastructure with Terraform, orchestrating Kubernetes workloads, managing traffic and canary deployments via the Kubernetes Gateway API, and troubleshooting integration configurations across the stack.
