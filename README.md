@@ -179,10 +179,10 @@ steps includes;
  - install IAM policy to help create and manage the AWs load balancer and also already create IAM role since its eneble  from the cluster using Invoke-WebRequest `
   -Uri "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.6.3/docs/install/iam_policy.json" `
   -OutFile "policies/aws-load-balancer-controller-v3.6.3.json"
-  - installed Gateway API resources in from of CRDs
-    Verify using kubectl api-resources --api-group=gateway.networking.k8s.io for GatewayClass, Gateway, HTTPRoute and GRPCRout 
-    - kubectl api-resources --api-group=gateway.k8s.aws for TargetGroupConfiguration, LoadBalancerConfiguration
-- created a aws-lbc-sa.yaml to give AWS Load Balancer Controller an identity that allows it to access AWS services securely.
+  - installed Gateway API resources in from of CRDs.
+    Verified using kubectl api-resources --api-group=gateway.networking.k8s.io for GatewayClass, Gateway, HTTPRoute and GRPCRout 
+    - kubectl api-resources --api-group=gateway.k8s.aws for verifying TargetGroupConfiguration, LoadBalancerConfiguration
+- Created a aws-lbc-sa.yaml to give AWS Load Balancer Controller an identity that allows it to access AWS services securely.
     
 
    
