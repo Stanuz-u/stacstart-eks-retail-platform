@@ -1,7 +1,7 @@
 # Pending, error 503, and RetailTargetDown: Debugging a Retail Store on EKS
 
 ## Overview
-This project demonstrates end-to-end cloud-native delivery for a Retail Store application on AWS EKS. It covers provisioning infrastructure with Terraform, orchestrating Kubernetes workloads, managing traffic and canary deployments via the Kubernetes Gateway API, and troubleshooting integration configurations across the stack.
+This project demonstrates end-to-end cloud-native delivery of a Retail Store application on AWS EKS. It covers infrastructure provisioning with Terraform, Kubernetes workload orchestration, traffic management and canary deployment with the Kubernetes Gateway API, monitoring with Prometheus and Grafana, and troubleshooting across the stack.
 
 **The central engineering objective was to understand and implement the components required to run and manage a containerized application in a cloud environment.**
 
