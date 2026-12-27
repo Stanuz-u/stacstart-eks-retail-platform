@@ -172,7 +172,7 @@ terraform apply tfplan
 ### 02  Configuration of the AWS load balancer controller
 Install it to  to read my gateway API resource, create and manages the AWS load balancer
 steps includes; 
- - 1. Downloaded the IAM policy for the pinned controller release:
+- Downloaded the IAM policy for the pinned controller release:
 
 ```powershell
 Invoke-WebRequest `
