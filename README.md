@@ -396,7 +396,62 @@ kubectl describe pod POD_NAME -n NAMESPACE
 kubectl describe service SERVICE_NAME -n NAMESPACE
 kubectl scale deployment DEPLOYMANT_NAME -n NAMESPACE --replicas=1
 ```
+# What I Learned
 
+- Separate bootstrap state from main infrastructure
+- S3 native locking prevents concurrent Terraform state changes
+- IRSA gives each controller only the AWS permissions it needs
+- Install Gateway API CRDs before the Load Balancer Controller
+- A mismatched Service selector causes empty endpoints and 503 errors
+- Pending pods usually indicate scheduling or capacity problems
+- Weighted HTTPRoutes enable safer canary releases
+- ServiceMonitor labels must match before Prometheus can scrape targets
+- Test both alert firing and alert recovery
+- Always clean up cloud resources to avoid ongoing cost
+
+
+## Cleanup
+
+- I Deleted Gateway resources and confirm the ALB is removed:
+
+```bash
+kubectl delete httproute --all -n retail
+kubectl delete gateway retail-gateway -n gateway-system
+kubectl get gateway,httproute -A
+```
+
+- I Uninstalled Helm releases:
+
+```bash
+helm uninstall obs -n monitoring
+helm uninstall aws-load-balancer-controller -n kube-system
+helm list -A
+```
+
+I Deleted namespaces and check persistent volumes:
+
+```bash
+kubectl delete namespace retail gateway-system monitoring testing
+kubectl get pv,pvc -A
+```
+
+I Destroyd the main infrastructure:
+
+```bash
+cd infrastructure
+terraform plan -destroy
+terraform destroy
+```
+
+- I Destroyed bootstrap last, only when remote state is no longer needed:
+
+```bash
+cd ../bootstrap
+terraform plan -destroy
+terraform destroy
+```
+
+- Finally, verify no EKS cluster, ALB, NAT Gateway, EBS volume, or Elastic IP remains.
 
 ## Project Evidence
 
