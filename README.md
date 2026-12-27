@@ -172,12 +172,21 @@ terraform apply tfplan
 ### 02  Configuration of the AWS load balancer controller
 Install it to  to read my gateway API resource, create and manages the AWS load balancer
 steps includes; 
- - install IAM policy to help create and manage the AWs load balancer and also already create IAM role since its eneble  from the cluster using Invoke-WebRequest `
+ - 1. Downloaded the IAM policy for the pinned controller release:
+
+```powershell
+Invoke-WebRequest `
   -Uri "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.6.3/docs/install/iam_policy.json" `
   -OutFile "policies/aws-load-balancer-controller-v3.6.3.json"
-  - installed Gateway API resources in from of CRDs.
-    Verified using kubectl api-resources --api-group=gateway.networking.k8s.io for GatewayClass, Gateway, HTTPRoute and GRPCRout 
-    - kubectl api-resources --api-group=gateway.k8s.aws for verifying TargetGroupConfiguration, LoadBalancerConfiguration
+```
+- Installed the Gateway API CRDs and verified them:
+
+```bash
+kubectl api-resources --api-group=gateway.networking.k8s.io
+kubectl api-resources --api-group=gateway.k8s.aws
+```
+Verified resources include GatewayClass, Gateway, HTTPRoute, GRPCRoute, TargetGroupConfiguration, and LoadBalancerConfiguration.
+
 - Created a aws-lbc-sa.yaml to give AWS Load Balancer Controller an identity that allows it to access AWS services securely.
     
 
@@ -187,7 +196,7 @@ steps includes;
 
 
   
-  - Installer the ALB controller using helm and verify using kubectl get deployment aws-load-balancer-controller -n kube-system
+  - Installed the ALB controller using helm and verify using kubectl get deployment aws-load-balancer-controller -n kube-system
     
     
    
